@@ -23,8 +23,8 @@ namespace SCOToolBox
         private static byte[] segpublicdec;
 
         private static int codesize = 0;
+        private static int localcount = 0;
         private static int globalcount = 0;
-        private static int publiccount = 0;
 
         public static byte[] flags;
         public static byte[] signature;
@@ -39,13 +39,110 @@ namespace SCOToolBox
         public static int codeCounter = 1;
         private static int tabCounter = 0;
 
-        public static string nattype = "Old";
+        public static string nattype = "New";
 
         public static long progress = 0;
         public static long progressOf = 0;
         public static string progressstr = "";
 
         public static bool writeNatives = false;
+
+        // --- Push hash-name lookup (added) ---
+        // Reads Data\PushNames.txt, format: HEXHASH=FriendlyName (one per line, "0x" prefix optional, // for comments)
+        private static Dictionary<string, string> pushHashToName = null;
+        private static Dictionary<string, string> pushNameToHash = null;
+
+        public static void loadPushNames()
+        {
+            if (pushHashToName != null) return;
+            pushHashToName = new Dictionary<string, string>();
+            pushNameToHash = new Dictionary<string, string>();
+            string path = Application.StartupPath + "\\Data\\PushNames.txt";
+            if (!File.Exists(path)) return;
+            foreach (string rawLine in File.ReadAllLines(path))
+            {
+                string line = rawLine.Trim();
+                if (line == "" || line.StartsWith("//") || !line.Contains("=")) continue;
+                string[] parts = line.Split(new char[] { '=' }, 2);
+                string hex = parts[0].Trim().ToUpper().Replace("0X", "");
+                string name = parts[1].Trim();
+                if (hex == "" || name == "") continue;
+                pushHashToName[hex] = name;
+                pushNameToHash[name] = hex;
+            }
+        }
+
+        public static string getPushDisplay(uint val)
+        {
+            loadPushNames();
+            string hex = val.ToString("X");
+            string name;
+            if (pushHashToName.TryGetValue(hex, out name)) return name;
+            return "0x" + hex;
+        }
+
+        public static string getPushHashByName(string name)
+        {
+            loadPushNames();
+            string hex;
+            if (pushNameToHash.TryGetValue(name, out hex)) return hex;
+            return "UNKNOWN";
+        }
+
+        // Jenkins one-at-a-time hash ("joaat"), lowercased input - the hashing algorithm
+        // GTA uses for native/string hashes.
+        public static uint Joaat(string input)
+        {
+            string s = input.ToLowerInvariant();
+            byte[] bytes = System.Text.Encoding.ASCII.GetBytes(s);
+            uint hash = 0;
+            foreach (byte b in bytes)
+            {
+                hash += b;
+                hash += (hash << 10);
+                hash ^= (hash >> 6);
+            }
+            hash += (hash << 3);
+            hash ^= (hash >> 11);
+            hash += (hash << 15);
+            return hash;
+        }
+
+        // Computes the hash for a not-yet-known Push name, registers it in memory,
+        // and appends it to Data\PushNames.txt so it's recognized on future loads too.
+        public static string addPushName(string name)
+        {
+            loadPushNames();
+            string existing;
+            if (pushNameToHash.TryGetValue(name, out existing)) return existing;
+
+            string hex = Joaat(name).ToString("X");
+            pushHashToName[hex] = name;
+            pushNameToHash[name] = hex;
+
+            try
+            {
+                string path = Application.StartupPath + "\\Data\\PushNames.txt";
+                string entry = "0x" + hex + "=" + name;
+                if (File.Exists(path))
+                {
+                    string existingContent = File.ReadAllText(path);
+                    if (existingContent.Length > 0 && !existingContent.EndsWith("\n") && !existingContent.EndsWith("\r"))
+                    {
+                        entry = Environment.NewLine + entry;
+                    }
+                }
+                File.AppendAllText(path, entry + Environment.NewLine);
+            }
+            catch
+            {
+                // If the file can't be written to, the name is still usable for the
+                // rest of this session (already in the in-memory dictionaries above).
+            }
+
+            return hex;
+        }
+        // --- end Push hash-name lookup ---
 
         public static bool createSCO(string path)
         {
@@ -143,28 +240,28 @@ namespace SCOToolBox
             }
         }
 
-        public static string getGlobalCount()
+        public static string getlocalcount()
         {
             try{
                 byte[] block = new byte[4]; int size = 0;
                 sco.Read(block, 0, 4);
                 size = BitConverter.ToInt32(block, 0);
                 //if (size == 0) return "Error: Global Count seems 0.";
-                globalcount = size;
+                localcount = size;
                 return size.ToString();
             }catch{
                 return "Error: Unable to get Global Count.";
             }
         }
 
-        public static string getPublicCount()
+        public static string getglobalcount()
         {
             try{
                 byte[] block = new byte[4]; int size = 0;
                 sco.Read(block, 0, 4);
                 size = BitConverter.ToInt32(block, 0);
                 //if (size == 0) return "Error: Public Count seems 0.";
-                publiccount = size;
+                globalcount = size;
                 return size.ToString();
             }catch{
                 return "Error: Unable to get Public Count.";
@@ -191,9 +288,16 @@ namespace SCOToolBox
                 sco.Read(block, 0, 4);
                 signature = block;
                 temp = BitConverter.ToString(block).Replace("-", "");
+                if (temp == "00000000") temp2 = "GTAIV/EFLC (Common)";
                 if (temp == "0044207E") temp2 = "GTA IV";
+                if (temp == "1CE6D17D") temp2 = "GTA IV Console";
                 if (temp == "4AA44B39") temp2 = "TBoGT";
+                if (temp == "4275E738") temp2 = "TBoGT Console";
+                if (temp == "F477883B") temp2 = "TBoGT Multiplayer";
+                if (temp == "11248B3A") temp2 = "TBoGT Multiplayer Console";
                 if (temp == "3FA5FA2D") temp2 = "TLaD";
+                if (temp == "9521CD2D") temp2 = "TLaD Console";
+                if (temp == "2E34A64E") temp2 = "TLaD Debug";
                 return BitConverter.ToString(block).Replace("-", " ") + " (" + temp2 + ")";
             }catch{
                 return "Error: Unable to get Signature.";
@@ -213,11 +317,11 @@ namespace SCOToolBox
             }
         }
      
-        public static string getGlobalSectionDec()
+        public static string GetLocalsectionDec()
         {
             try{
-                byte[] block = new byte[4 * globalcount];
-                sco.Read(block, 0, (4 * globalcount));
+                byte[] block = new byte[4 * localcount];
+                sco.Read(block, 0, (4 * localcount));
                 segglobalenc = block;
                 segglobaldec = decryptAES(block);
                 return "OK";
@@ -226,11 +330,11 @@ namespace SCOToolBox
             }
         }  
 
-        public static string getPublicSectionDec()
+        public static string getGlobalsectionDec()
         {
             try{
-                byte[] block = new byte[4 * publiccount];
-                sco.Read(block, 0, (4 * publiccount));
+                byte[] block = new byte[4 * globalcount];
+                sco.Read(block, 0, (4 * globalcount));
                 segpublicenc = block;
                 segpublicdec = decryptAES(block);
                 return "OK";
@@ -252,11 +356,11 @@ namespace SCOToolBox
             }
         }
 
-        public static string getGlobalSectionEnc()
+        public static string GetLocalsectionEnc()
         {
             try{
-                byte[] block = new byte[4 * globalcount];
-                sco.Read(block, 0, (4 * globalcount));
+                byte[] block = new byte[4 * localcount];
+                sco.Read(block, 0, (4 * localcount));
                 segglobaldec = block;
                 segglobalenc = encryptAES(block);
                 return "OK";
@@ -265,11 +369,11 @@ namespace SCOToolBox
             }
         }  
 
-        public static string getPublicSectionEnc()
+        public static string getGlobalsectionEnc()
         {
             try{
-                byte[] block = new byte[4 * publiccount];
-                sco.Read(block, 0, (4 * publiccount));
+                byte[] block = new byte[4 * globalcount];
+                sco.Read(block, 0, (4 * globalcount));
                 segpublicdec = block;
                 segpublicenc = encryptAES(block);
                 return "OK";
@@ -384,19 +488,19 @@ namespace SCOToolBox
             return data;
         }
 
-        public static ListViewItem[] getGlobals()
+        public static ListViewItem[] GetLocals()
         {
             byte[] block = new byte[4];
             ListViewItem lvi;
-            ListViewItem[] lvil = new ListViewItem[globalcount];
+            ListViewItem[] lvil = new ListViewItem[localcount];
             MemoryStream ms = new MemoryStream(segglobaldec);
 
-            progressOf = globalcount; progressstr = "Reading: Step 1/7 - Reading Global Variables...";            
+            progressOf = localcount; progressstr = "Reading: Step 1/7 - Reading local Variables...";            
 
-            for(int i = 0; i < globalcount; i++){
+            for(int i = 0; i < localcount; i++){
                 progress = i;
                 ms.Read(block,0,4);
-                lvi = new ListViewItem((i + 1).ToString());
+                lvi = new ListViewItem((i).ToString());
                 lvi.SubItems.Add(BitConverter.ToInt32(block, 0).ToString());
                 lvil[i] = lvi;
                 if (i % 1000 == 0) Application.DoEvents();
@@ -404,19 +508,19 @@ namespace SCOToolBox
             return lvil;
         }
 
-        public static ListViewItem[] getPublics()
+        public static ListViewItem[] getGlobals()
         {
             byte[] block = new byte[4];
             ListViewItem lvi;
-            ListViewItem[] lvil = new ListViewItem[publiccount];
+            ListViewItem[] lvil = new ListViewItem[globalcount];
             MemoryStream ms = new MemoryStream(segpublicdec);
 
-            progressOf = publiccount; progressstr = "Reading: Step 2/7 - Reading Public Variables...";     
+            progressOf = globalcount; progressstr = "Reading: Step 2/7 - Reading Global Variables...";     
 
-            for(int i = 0; i < publiccount; i++){
+            for(int i = 0; i < globalcount; i++){
                 progress = i;
                 ms.Read(block,0,4);
-                lvi = new ListViewItem((i + 1).ToString());
+                lvi = new ListViewItem((i).ToString());
                 lvi.SubItems.Add(BitConverter.ToInt32(block, 0).ToString());
                 lvil[i] = lvi;
                 if (i % 1000 == 0) Application.DoEvents();
@@ -665,7 +769,7 @@ namespace SCOToolBox
                 case 41:
                     block = new byte[4];
                     codereader.Read(block, 0, 4);
-                    return "Push 0x" + SwapUInt32(Convert.ToUInt32(BitConverter.ToString(block).Replace("-", ""), 16)).ToString("X");
+                    return "Push " + getPushDisplay(SwapUInt32(Convert.ToUInt32(BitConverter.ToString(block).Replace("-", ""), 16)));
                 case 42:
                     block = new byte[4];
                     codereader.Read(block, 0, 4);

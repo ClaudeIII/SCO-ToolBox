@@ -45,8 +45,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(312, 31);
             this.label4.TabIndex = 19;
-            this.label4.Text = "© 2011 FlitskikkerSoftware. All rights reserved.\r\nContains code courtesy of Spark" +
-    "IV by aru.";
+            this.label4.Text = "© 2011 FlitskikkerSoftware. All rights reserved.\r\nContains code courtesy of SparkIV by aru.";
             // 
             // label3
             // 
@@ -56,8 +55,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(395, 42);
             this.label3.TabIndex = 18;
-            this.label3.Text = "SCO ToolBox is designed for decoding, encoding and low level editing of SCO files" +
-    ".";
+            this.label3.Text = "SCO ToolBox is designed for decoding, encoding and low level editing of SCO files.";
             // 
             // buttonClose
             // 

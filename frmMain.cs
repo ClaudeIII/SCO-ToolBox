@@ -52,16 +52,19 @@ namespace SCOToolBox
                 }
             }
 
-            string upd = checkUpdates();
+            /*string upd = checkUpdates();
             if ((upd != "OK") && (upd != "ERR")){
                 if (MessageBox.Show("A new version of SCO ToolBox (v" + upd + ") is available.\nThis update may fix bugs and may contain new features.\n\nDo you want to go to the topic on GTAForums.com to view and download the new version?", "Notification", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == System.Windows.Forms.DialogResult.Yes){
                     Process.Start("http://www.gtaforums.com/index.php?showtopic=481229");
                 }
             } else if (upd == "ERR"){
                 MessageBox.Show("An error occured while checking for updates.\nPlease try again or check for updates manually.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            }*/
         }
 
+        /*
+         * Non-functional, download URL doesn't exist anymore.
+         *
         public string checkUpdates()
         {
             try{
@@ -70,7 +73,7 @@ namespace SCOToolBox
                 Version vlat = new Version(clnt.DownloadString(System.Text.Encoding.UTF8.GetString(Convert.FromBase64String("aHR0cDovL3d3dy5mbGl0c2tpa2tlci5jb20vc29mdHdhcmUvc2NvdG9vbGJveC92ZXJzaW9uLnR4dA=="))));
                 if (vlat > vcur) return vlat.ToString(4); else return "OK"; 
             }catch{ return "ERR"; }
-        }
+        }*/
 
         private void buttonOpen_Click(object sender, EventArgs e)
         {
@@ -124,7 +127,7 @@ namespace SCOToolBox
 
             if (Convert.ToInt32(SCO.getCodeSize().Replace("bytes", "").Trim()) > 50000) { radioButtonBasic.Checked = true; } else { radioButtonAdvanced.Checked = true; }
 
-            sResult = SCO.getGlobalCount();
+            sResult = SCO.getlocalcount();
             if (sResult.StartsWith("Error:")){
                 MessageBox.Show(String.Format(sError, sResult), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -132,7 +135,7 @@ namespace SCOToolBox
                 labelGlobals.Text = sResult;
             }
 
-            sResult = SCO.getPublicCount();
+            sResult = SCO.getglobalcount();
             if (sResult.StartsWith("Error:")){
                 MessageBox.Show(String.Format(sError, sResult), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -156,8 +159,6 @@ namespace SCOToolBox
                 labelSignature.Text = sResult;
             }
 
-            if (sResult.Contains("GTA IV") == false) { radioButtonNew.Checked = true; } else { radioButtonOld.Checked = true; }
-
             if(SCO.isEncrypted == true){
                 sResult = SCO.getCodeSectionDec();
                 if (sResult.StartsWith("Error:")){
@@ -165,13 +166,13 @@ namespace SCOToolBox
                     return;
                 }
 
-                sResult = SCO.getGlobalSectionDec();
+                sResult = SCO.GetLocalsectionDec();
                 if (sResult.StartsWith("Error:")){
                     MessageBox.Show(String.Format(sError, sResult), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                sResult = SCO.getPublicSectionDec();
+                sResult = SCO.getGlobalsectionDec();
                 if (sResult.StartsWith("Error:")){
                     MessageBox.Show(String.Format(sError, sResult), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -183,13 +184,13 @@ namespace SCOToolBox
                     return;
                 }
 
-                sResult = SCO.getGlobalSectionEnc();
+                sResult = SCO.GetLocalsectionEnc();
                 if (sResult.StartsWith("Error:")){
                     MessageBox.Show(String.Format(sError, sResult), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                sResult = SCO.getPublicSectionEnc();
+                sResult = SCO.getGlobalsectionEnc();
                 if (sResult.StartsWith("Error:")){
                     MessageBox.Show(String.Format(sError, sResult), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -413,18 +414,18 @@ namespace SCOToolBox
                 sResult = SCO.getHeaderSectionEnc(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
             }
             sResult = SCO.getCodeSize(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
-            sResult = SCO.getGlobalCount(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
-            sResult = SCO.getPublicCount(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
+            sResult = SCO.getlocalcount(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
+            sResult = SCO.getglobalcount(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
             sResult = SCO.getCodeFlags(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
             sResult = SCO.getSignature(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
             if(SCO.isEncrypted == true){
                 sResult = SCO.getCodeSectionDec(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
-                sResult = SCO.getGlobalSectionDec(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
-                sResult = SCO.getPublicSectionDec(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
+                sResult = SCO.GetLocalsectionDec(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
+                sResult = SCO.getGlobalsectionDec(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
             }else{
                 sResult = SCO.getCodeSectionEnc(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
-                sResult = SCO.getGlobalSectionEnc(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
-                sResult = SCO.getPublicSectionEnc(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
+                sResult = SCO.GetLocalsectionEnc(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
+                sResult = SCO.getGlobalsectionEnc(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
             }            
             bResult = SCO.closeSCO(); if (sResult.StartsWith("Error:") == true) { multiError += "\n" + listBox.Items[i].ToString() + sResult.Replace("Error", ""); return; }
             if(SCO.isEncrypted == true){

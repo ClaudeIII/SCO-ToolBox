@@ -202,7 +202,17 @@ namespace SCOToolBox
             syntaxDocument.Clear();
             richTextBox.Text = "";
 
-            disableForProgress("Reading: Step 1/7 - Reading Global Variables...");
+            disableForProgress("Reading: Step 1/7 - Reading local Variables...");
+
+            timerProgressRead.Enabled = true;
+
+            listViewLocals.Items.Clear();
+            listViewLocals.Items.AddRange(SCO.GetLocals());
+
+            timerProgressRead.Enabled = false;
+
+            labelStatus.Text = "Reading: Step 2/7 - Reading Global Variables...";
+            labelStatus.Refresh();
 
             timerProgressRead.Enabled = true;
 
@@ -211,18 +221,8 @@ namespace SCOToolBox
 
             timerProgressRead.Enabled = false;
 
-            labelStatus.Text = "Reading: Step 2/7 - Reading Public Variables...";
-            labelStatus.Refresh();
-
-            timerProgressRead.Enabled = true;
-
-            listViewPublics.Items.Clear();
-            listViewPublics.Items.AddRange(SCO.getPublics());
-
-            timerProgressRead.Enabled = false;
-
-            groupBoxGlobals.Text = "Global Variables (" + listViewGlobals.Items.Count + ")"; 
-            groupBoxPublics.Text = "Public Variables (" + listViewPublics.Items.Count + ")";
+            groupBoxLocals.Text = "local Variables (" + listViewLocals.Items.Count + ")"; 
+            groupBoxGlobals.Text = "Global Variables (" + listViewGlobals.Items.Count + ")";
 
             labelStatus.Text = "Reading: Step 3/7 - Reading Code Flags...";
             labelStatus.Refresh();
@@ -525,8 +525,8 @@ namespace SCOToolBox
             segheadercomp.Add(0x0);
             segheadercomp.Add(0x0);
 
-            segheadercomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewGlobals.Items.Count))); // Globals Count
-            segheadercomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewPublics.Items.Count))); // Publics Count
+            segheadercomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewLocals.Items.Count))); // Globals Count
+            segheadercomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewGlobals.Items.Count))); // Publics Count
             
             BitArray ba = new BitArray(32);
 
@@ -703,9 +703,17 @@ namespace SCOToolBox
                     }
                 }else if(line.StartsWith("Push ")){
                     temp = line.Substring(5).Trim();
-                    temp = temp.Replace("0x", "");
                     segcodecomp.Add(41);
-                    segcodecomp.AddRange(BitConverter.GetBytes(Convert.ToInt32(temp, 16)));
+                    if (temp.StartsWith("0x")){
+                        temp = temp.Replace("0x", "");
+                        segcodecomp.AddRange(BitConverter.GetBytes(Convert.ToInt32(temp, 16)));
+                    }else{
+                        string pushHex = SCO.getPushHashByName(temp);
+                        if (pushHex == "UNKNOWN"){
+                            pushHex = SCO.addPushName(temp);
+                        }
+                        segcodecomp.AddRange(BitConverter.GetBytes(Convert.ToInt32(pushHex, 16)));
+                    }
                 }else if(line.StartsWith("PushF ")){
                     temp = line.Substring(6).Trim();
                     tempfloat = float.Parse(temp);
@@ -791,8 +799,8 @@ namespace SCOToolBox
             syntaxBoxControl.Enabled = false;
             richTextBox.Enabled = false;
             toolStrip.Enabled = false;
+            groupBoxLocals.Enabled = false;
             groupBoxGlobals.Enabled = false;
-            groupBoxPublics.Enabled = false;
             groupBoxFlags.Enabled = false;
         }
 
@@ -805,8 +813,8 @@ namespace SCOToolBox
             syntaxBoxControl.Enabled = true;
             richTextBox.Enabled = true;
             toolStrip.Enabled = true;
+            groupBoxLocals.Enabled = true;
             groupBoxGlobals.Enabled = true;
-            groupBoxPublics.Enabled = true;
             groupBoxFlags.Enabled = true;
         }
 
@@ -878,30 +886,30 @@ namespace SCOToolBox
             cdsz = BitConverter.GetBytes(segcodecomp.Count);
             segheadercomp[4] = cdsz[0]; segheadercomp[5] = cdsz[1]; segheadercomp[6] = cdsz[2]; segheadercomp[7] = cdsz[3];
             
-            labelStatus.Text = "Compiling: Step 5/7 - Compiling Global Variables...";
+            labelStatus.Text = "Compiling: Step 5/7 - Compiling Local Variables...";
             labelStatus.Refresh();
 
-            progressstr = "Compiling: Step 5/7 - Compiling Global Variables..."; timerProgress.Enabled = true;
-            progress = 0; progressOf = listViewGlobals.Items.Count;
+            progressstr = "Compiling: Step 5/7 - Compiling Local Variables..."; timerProgress.Enabled = true;
+            progress = 0; progressOf = listViewLocals.Items.Count;
 
-            for (int i = 0; i < listViewGlobals.Items.Count; i++){
+            for (int i = 0; i < listViewLocals.Items.Count; i++){
                 progress = i;
-                segglobalcomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewGlobals.Items[i].SubItems[1].Text)));
-                //SCO.writeToSCO(BitConverter.GetBytes(Convert.ToUInt32(listViewGlobals.Items[i].SubItems[1].Text)));
+                segglobalcomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewLocals.Items[i].SubItems[1].Text)));
+                //SCO.writeToSCO(BitConverter.GetBytes(Convert.ToUInt32(listViewLocals.Items[i].SubItems[1].Text)));
             }
 
             timerProgress.Enabled = false;
 
-            labelStatus.Text = "Compiling: Step 6/7 - Compiling Public Variables...";
+            labelStatus.Text = "Compiling: Step 6/7 - Compiling Global Variables...";
             labelStatus.Refresh();
 
-            progressstr = "Compiling: Step 6/7 - Compiling Public Variables..."; timerProgress.Enabled = true;
-            progress = 0; progressOf = listViewPublics.Items.Count;
+            progressstr = "Compiling: Step 6/7 - Compiling Global Variables..."; timerProgress.Enabled = true;
+            progress = 0; progressOf = listViewGlobals.Items.Count;
 
-            for (int i = 0; i < listViewPublics.Items.Count; i++){
+            for (int i = 0; i < listViewGlobals.Items.Count; i++){
                 progress = i;
-                segpubliccomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewPublics.Items[i].SubItems[1].Text)));
-                //SCO.writeToSCO(BitConverter.GetBytes(Convert.ToUInt32(listViewPublics.Items[i].SubItems[1].Text)));
+                segpubliccomp.AddRange(BitConverter.GetBytes(Convert.ToUInt32(listViewGlobals.Items[i].SubItems[1].Text)));
+                //SCO.writeToSCO(BitConverter.GetBytes(Convert.ToUInt32(listViewGlobals.Items[i].SubItems[1].Text)));
             }
 
             timerProgress.Enabled = false;
@@ -962,11 +970,11 @@ namespace SCOToolBox
         private void buttonAddG_Click(object sender, EventArgs e)
         {
             string val = ""; Int64 lval = 0;
-            if (InputBox.Show("Add Global Variable", "Please enter a value between 0 and 65535:", ref val) == System.Windows.Forms.DialogResult.OK) {
+            if (InputBox.Show("Add Local Variable", "Please enter a value between 0 and 65535:", ref val) == System.Windows.Forms.DialogResult.OK) {
                 try { lval = Convert.ToInt64(val); }catch{ MessageBox.Show("Invalid value.","Error",MessageBoxButtons.OK,MessageBoxIcon.Error); return; }
                 if((lval >= 0) && (lval <= 65535)){
-                    listViewGlobals.Items.Add((listViewGlobals.Items.Count + 1).ToString()).SubItems.Add(lval.ToString());
-                    groupBoxGlobals.Text = "Global Variables (" + listViewGlobals.Items.Count + ")";
+                    listViewLocals.Items.Add((listViewLocals.Items.Count).ToString()).SubItems.Add(lval.ToString());
+                    groupBoxLocals.Text = "Local Variables (" + listViewLocals.Items.Count + ")";
                   }else{
                     MessageBox.Show("Invalid value.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
@@ -976,11 +984,11 @@ namespace SCOToolBox
         private void buttonAddP_Click(object sender, EventArgs e)
         {
             string val = ""; Int64 lval = 0;
-            if (InputBox.Show("Add Public Variable", "Please enter a value between 0 and 65535:", ref val) == System.Windows.Forms.DialogResult.OK) {
+            if (InputBox.Show("Add Global Variable", "Please enter a value between 0 and 65535:", ref val) == System.Windows.Forms.DialogResult.OK) {
                 try { lval = Convert.ToInt64(val); }catch{ MessageBox.Show("Invalid value.","Error",MessageBoxButtons.OK,MessageBoxIcon.Error); return; }
                 if((lval >= 0) && (lval <= 65535)){
-                    listViewPublics.Items.Add((listViewPublics.Items.Count + 1).ToString()).SubItems.Add(lval.ToString());
-                    groupBoxPublics.Text = "Public Variables (" + listViewPublics.Items.Count + ")";
+                    listViewGlobals.Items.Add((listViewGlobals.Items.Count).ToString()).SubItems.Add(lval.ToString());
+                    groupBoxGlobals.Text = "Global Variables (" + listViewGlobals.Items.Count + ")";
                 }else{
                     MessageBox.Show("Invalid value.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
@@ -988,6 +996,24 @@ namespace SCOToolBox
         }
 
         private void buttonEditG_Click(object sender, EventArgs e)
+        {
+            if (listViewLocals.SelectedItems.Count != 1){
+                MessageBox.Show("Please select one value to edit.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
+                return;
+            }
+
+            string val = listViewLocals.SelectedItems[0].SubItems[1].Text; Int64 lval = 0;
+            if (InputBox.Show("Edit Local Variable", "Please enter a value between 0 and 65535:", ref val) == System.Windows.Forms.DialogResult.OK) {
+                try { lval = Convert.ToInt64(val); }catch{ MessageBox.Show("Invalid value.","Error",MessageBoxButtons.OK,MessageBoxIcon.Error); return; }
+                if((lval >= 0) && (lval <= 65535)){
+                    listViewLocals.Items[listViewLocals.SelectedItems[0].Index].SubItems[1].Text = lval.ToString();
+                }else{
+                    MessageBox.Show("Invalid value.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                }
+            }
+        }
+
+        private void buttonEditP_Click(object sender, EventArgs e)
         {
             if (listViewGlobals.SelectedItems.Count != 1){
                 MessageBox.Show("Please select one value to edit.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
@@ -1005,25 +1031,26 @@ namespace SCOToolBox
             }
         }
 
-        private void buttonEditP_Click(object sender, EventArgs e)
+        private void buttonDeleteG_Click(object sender, EventArgs e)
         {
-            if (listViewPublics.SelectedItems.Count != 1){
-                MessageBox.Show("Please select one value to edit.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
+            if (listViewLocals.SelectedItems.Count == 0){
+                MessageBox.Show("Please select one or more values to delete.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
                 return;
             }
-
-            string val = listViewPublics.SelectedItems[0].SubItems[1].Text; Int64 lval = 0;
-            if (InputBox.Show("Edit Public Variable", "Please enter a value between 0 and 65535:", ref val) == System.Windows.Forms.DialogResult.OK) {
-                try { lval = Convert.ToInt64(val); }catch{ MessageBox.Show("Invalid value.","Error",MessageBoxButtons.OK,MessageBoxIcon.Error); return; }
-                if((lval >= 0) && (lval <= 65535)){
-                    listViewPublics.Items[listViewPublics.SelectedItems[0].Index].SubItems[1].Text = lval.ToString();
-                }else{
-                    MessageBox.Show("Invalid value.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+            if (MessageBox.Show("Are you sure you want to delete these " + listViewLocals.SelectedItems.Count + " items?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes){
+                disableForProgress("Deleting Local Variables...");
+                foreach (ListViewItem lvi in listViewLocals.SelectedItems){
+                    lvi.Remove();
                 }
-            }
+                for (int i = 0; i < listViewLocals.Items.Count; i++){
+                    listViewLocals.Items[i].Text = (i).ToString();
+                }
+                groupBoxLocals.Text = "Local Variables (" + listViewLocals.Items.Count + ")";
+                restoreAfterProgress("Deleted successfully!");
+            }            
         }
 
-        private void buttonDeleteG_Click(object sender, EventArgs e)
+        private void buttonDeleteP_Click(object sender, EventArgs e)
         {
             if (listViewGlobals.SelectedItems.Count == 0){
                 MessageBox.Show("Please select one or more values to delete.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
@@ -1035,28 +1062,9 @@ namespace SCOToolBox
                     lvi.Remove();
                 }
                 for (int i = 0; i < listViewGlobals.Items.Count; i++){
-                    listViewGlobals.Items[i].Text = (i + 1).ToString();
+                    listViewGlobals.Items[i].Text = (i).ToString();
                 }
                 groupBoxGlobals.Text = "Global Variables (" + listViewGlobals.Items.Count + ")";
-                restoreAfterProgress("Deleted successfully!");
-            }            
-        }
-
-        private void buttonDeleteP_Click(object sender, EventArgs e)
-        {
-            if (listViewPublics.SelectedItems.Count == 0){
-                MessageBox.Show("Please select one or more values to delete.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); 
-                return;
-            }
-            if (MessageBox.Show("Are you sure you want to delete these " + listViewPublics.SelectedItems.Count + " items?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes){
-                disableForProgress("Deleting Public Variables...");
-                foreach (ListViewItem lvi in listViewPublics.SelectedItems){
-                    lvi.Remove();
-                }
-                for (int i = 0; i < listViewPublics.Items.Count; i++){
-                    listViewPublics.Items[i].Text = (i + 1).ToString();
-                }
-                groupBoxPublics.Text = "Public Variables (" + listViewPublics.Items.Count + ")";
                 restoreAfterProgress("Deleted successfully!");
             } 
         }
@@ -1064,16 +1072,16 @@ namespace SCOToolBox
         private void buttonClearG_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to clear all items?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes){
-                listViewGlobals.Items.Clear();
-                groupBoxGlobals.Text = "Global Variables (" + listViewGlobals.Items.Count + ")";
+                listViewLocals.Items.Clear();
+                groupBoxLocals.Text = "Local Variables (" + listViewLocals.Items.Count + ")";
             }
         }
 
         private void buttonClearP_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure you want to clear all items?", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == System.Windows.Forms.DialogResult.Yes){
-                listViewPublics.Items.Clear();
-                groupBoxPublics.Text = "Public Variables (" + listViewPublics.Items.Count + ")";
+                listViewGlobals.Items.Clear();
+                groupBoxGlobals.Text = "Global Variables (" + listViewGlobals.Items.Count + ")";
             }
         }
     }

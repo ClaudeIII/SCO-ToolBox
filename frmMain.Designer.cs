@@ -350,7 +350,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(93, 16);
             this.label8.TabIndex = 5;
-            this.label8.Text = "# of Public Vars:";
+            this.label8.Text = "# of Global Vars:";
             // 
             // label7
             // 
@@ -359,7 +359,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(93, 16);
             this.label7.TabIndex = 4;
-            this.label7.Text = "# of Global Vars:";
+            this.label7.Text = "# of Local Vars:";
             // 
             // label4
             // 
@@ -514,7 +514,6 @@
             // radioButtonOld
             // 
             this.radioButtonOld.AutoEllipsis = true;
-            this.radioButtonOld.Checked = true;
             this.radioButtonOld.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.radioButtonOld.Location = new System.Drawing.Point(3, 3);
             this.radioButtonOld.Name = "radioButtonOld";
@@ -527,12 +526,13 @@
             // radioButtonNew
             // 
             this.radioButtonNew.AutoEllipsis = true;
+            this.radioButtonNew.Checked = true;
             this.radioButtonNew.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.radioButtonNew.Location = new System.Drawing.Point(3, 22);
             this.radioButtonNew.Name = "radioButtonNew";
             this.radioButtonNew.Size = new System.Drawing.Size(143, 18);
             this.radioButtonNew.TabIndex = 28;
-            this.radioButtonNew.Text = "New (1.0.7.0)";
+            this.radioButtonNew.Text = "New (1.0.7.0+)";
             this.radioButtonNew.UseVisualStyleBackColor = true;
             // 
             // label11

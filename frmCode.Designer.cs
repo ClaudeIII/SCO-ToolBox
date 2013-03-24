@@ -31,26 +31,26 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmCode));
             this.buttonClose = new System.Windows.Forms.Button();
-            this.groupBoxGlobals = new System.Windows.Forms.GroupBox();
+            this.groupBoxLocals = new System.Windows.Forms.GroupBox();
             this.buttonClearG = new System.Windows.Forms.Button();
             this.buttonUpG = new System.Windows.Forms.Button();
             this.buttonDownG = new System.Windows.Forms.Button();
             this.buttonEditG = new System.Windows.Forms.Button();
             this.buttonDeleteG = new System.Windows.Forms.Button();
             this.buttonAddG = new System.Windows.Forms.Button();
-            this.listViewGlobals = new System.Windows.Forms.ListView();
+            this.listViewLocals = new System.Windows.Forms.ListView();
             this.columnHeaderCount = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeaderValue = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.groupBoxFlags = new System.Windows.Forms.GroupBox();
             this.checkedListBox = new System.Windows.Forms.CheckedListBox();
-            this.groupBoxPublics = new System.Windows.Forms.GroupBox();
+            this.groupBoxGlobals = new System.Windows.Forms.GroupBox();
             this.buttonClearP = new System.Windows.Forms.Button();
             this.buttonUpP = new System.Windows.Forms.Button();
             this.buttonDownP = new System.Windows.Forms.Button();
             this.buttonEditP = new System.Windows.Forms.Button();
             this.buttonDeleteP = new System.Windows.Forms.Button();
             this.buttonAddP = new System.Windows.Forms.Button();
-            this.listViewPublics = new System.Windows.Forms.ListView();
+            this.listViewGlobals = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.imageList = new System.Windows.Forms.ImageList(this.components);
@@ -109,9 +109,9 @@
             this.backgroundWorkerRead1 = new System.ComponentModel.BackgroundWorker();
             this.backgroundWorkerRead2 = new System.ComponentModel.BackgroundWorker();
             this.richTextBox = new System.Windows.Forms.RichTextBox();
-            this.groupBoxGlobals.SuspendLayout();
+            this.groupBoxLocals.SuspendLayout();
             this.groupBoxFlags.SuspendLayout();
-            this.groupBoxPublics.SuspendLayout();
+            this.groupBoxGlobals.SuspendLayout();
             this.toolStrip.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -127,23 +127,23 @@
             this.buttonClose.UseVisualStyleBackColor = true;
             this.buttonClose.Click += new System.EventHandler(this.buttonClose_Click);
             // 
-            // groupBoxGlobals
+            // groupBoxLocals
             // 
-            this.groupBoxGlobals.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.groupBoxLocals.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBoxGlobals.Controls.Add(this.buttonClearG);
-            this.groupBoxGlobals.Controls.Add(this.buttonUpG);
-            this.groupBoxGlobals.Controls.Add(this.buttonDownG);
-            this.groupBoxGlobals.Controls.Add(this.buttonEditG);
-            this.groupBoxGlobals.Controls.Add(this.buttonDeleteG);
-            this.groupBoxGlobals.Controls.Add(this.buttonAddG);
-            this.groupBoxGlobals.Controls.Add(this.listViewGlobals);
-            this.groupBoxGlobals.Location = new System.Drawing.Point(710, 12);
-            this.groupBoxGlobals.Name = "groupBoxGlobals";
-            this.groupBoxGlobals.Size = new System.Drawing.Size(202, 218);
-            this.groupBoxGlobals.TabIndex = 20;
-            this.groupBoxGlobals.TabStop = false;
-            this.groupBoxGlobals.Text = "Global Variables";
+            this.groupBoxLocals.Controls.Add(this.buttonClearG);
+            this.groupBoxLocals.Controls.Add(this.buttonUpG);
+            this.groupBoxLocals.Controls.Add(this.buttonDownG);
+            this.groupBoxLocals.Controls.Add(this.buttonEditG);
+            this.groupBoxLocals.Controls.Add(this.buttonDeleteG);
+            this.groupBoxLocals.Controls.Add(this.buttonAddG);
+            this.groupBoxLocals.Controls.Add(this.listViewLocals);
+            this.groupBoxLocals.Location = new System.Drawing.Point(710, 12);
+            this.groupBoxLocals.Name = "groupBoxLocals";
+            this.groupBoxLocals.Size = new System.Drawing.Size(202, 218);
+            this.groupBoxLocals.TabIndex = 20;
+            this.groupBoxLocals.TabStop = false;
+            this.groupBoxLocals.Text = "Local Variables";
             // 
             // buttonClearG
             // 
@@ -219,22 +219,22 @@
             this.buttonAddG.UseVisualStyleBackColor = true;
             this.buttonAddG.Click += new System.EventHandler(this.buttonAddG_Click);
             // 
-            // listViewGlobals
+            // listViewLocals
             // 
-            this.listViewGlobals.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.listViewLocals.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.listViewGlobals.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.listViewLocals.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeaderCount,
             this.columnHeaderValue});
-            this.listViewGlobals.FullRowSelect = true;
-            this.listViewGlobals.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.listViewGlobals.Location = new System.Drawing.Point(9, 20);
-            this.listViewGlobals.Name = "listViewGlobals";
-            this.listViewGlobals.Size = new System.Drawing.Size(184, 157);
-            this.listViewGlobals.TabIndex = 0;
-            this.listViewGlobals.UseCompatibleStateImageBehavior = false;
-            this.listViewGlobals.View = System.Windows.Forms.View.Details;
+            this.listViewLocals.FullRowSelect = true;
+            this.listViewLocals.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.listViewLocals.Location = new System.Drawing.Point(9, 20);
+            this.listViewLocals.Name = "listViewLocals";
+            this.listViewLocals.Size = new System.Drawing.Size(184, 157);
+            this.listViewLocals.TabIndex = 0;
+            this.listViewLocals.UseCompatibleStateImageBehavior = false;
+            this.listViewLocals.View = System.Windows.Forms.View.Details;
             // 
             // columnHeaderCount
             // 
@@ -300,22 +300,22 @@
             this.checkedListBox.Size = new System.Drawing.Size(184, 128);
             this.checkedListBox.TabIndex = 0;
             // 
-            // groupBoxPublics
+            // groupBoxGlobals
             // 
-            this.groupBoxPublics.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBoxPublics.Controls.Add(this.buttonClearP);
-            this.groupBoxPublics.Controls.Add(this.buttonUpP);
-            this.groupBoxPublics.Controls.Add(this.buttonDownP);
-            this.groupBoxPublics.Controls.Add(this.buttonEditP);
-            this.groupBoxPublics.Controls.Add(this.buttonDeleteP);
-            this.groupBoxPublics.Controls.Add(this.buttonAddP);
-            this.groupBoxPublics.Controls.Add(this.listViewPublics);
-            this.groupBoxPublics.Location = new System.Drawing.Point(710, 239);
-            this.groupBoxPublics.Name = "groupBoxPublics";
-            this.groupBoxPublics.Size = new System.Drawing.Size(202, 196);
-            this.groupBoxPublics.TabIndex = 21;
-            this.groupBoxPublics.TabStop = false;
-            this.groupBoxPublics.Text = "Public Variables";
+            this.groupBoxGlobals.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBoxGlobals.Controls.Add(this.buttonClearP);
+            this.groupBoxGlobals.Controls.Add(this.buttonUpP);
+            this.groupBoxGlobals.Controls.Add(this.buttonDownP);
+            this.groupBoxGlobals.Controls.Add(this.buttonEditP);
+            this.groupBoxGlobals.Controls.Add(this.buttonDeleteP);
+            this.groupBoxGlobals.Controls.Add(this.buttonAddP);
+            this.groupBoxGlobals.Controls.Add(this.listViewGlobals);
+            this.groupBoxGlobals.Location = new System.Drawing.Point(710, 239);
+            this.groupBoxGlobals.Name = "groupBoxGlobals";
+            this.groupBoxGlobals.Size = new System.Drawing.Size(202, 196);
+            this.groupBoxGlobals.TabIndex = 21;
+            this.groupBoxGlobals.TabStop = false;
+            this.groupBoxGlobals.Text = "Global Variables";
             // 
             // buttonClearP
             // 
@@ -391,22 +391,22 @@
             this.buttonAddP.UseVisualStyleBackColor = true;
             this.buttonAddP.Click += new System.EventHandler(this.buttonAddP_Click);
             // 
-            // listViewPublics
+            // listViewGlobals
             // 
-            this.listViewPublics.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.listViewGlobals.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.listViewPublics.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.listViewGlobals.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader1,
             this.columnHeader2});
-            this.listViewPublics.FullRowSelect = true;
-            this.listViewPublics.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.listViewPublics.Location = new System.Drawing.Point(9, 20);
-            this.listViewPublics.Name = "listViewPublics";
-            this.listViewPublics.Size = new System.Drawing.Size(184, 135);
-            this.listViewPublics.TabIndex = 21;
-            this.listViewPublics.UseCompatibleStateImageBehavior = false;
-            this.listViewPublics.View = System.Windows.Forms.View.Details;
+            this.listViewGlobals.FullRowSelect = true;
+            this.listViewGlobals.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.listViewGlobals.Location = new System.Drawing.Point(9, 20);
+            this.listViewGlobals.Name = "listViewGlobals";
+            this.listViewGlobals.Size = new System.Drawing.Size(184, 135);
+            this.listViewGlobals.TabIndex = 21;
+            this.listViewGlobals.UseCompatibleStateImageBehavior = false;
+            this.listViewGlobals.View = System.Windows.Forms.View.Details;
             // 
             // columnHeader1
             // 
@@ -820,7 +820,7 @@
             this.toolStripComboBoxNatType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.toolStripComboBoxNatType.Items.AddRange(new object[] {
             "Old (1.0.4.0)",
-            "New (1.0.7.0)"});
+            "New (1.0.7.0+)"});
             this.toolStripComboBoxNatType.Name = "toolStripComboBoxNatType";
             this.toolStripComboBoxNatType.Size = new System.Drawing.Size(95, 25);
             this.toolStripComboBoxNatType.ToolTipText = "Natives Mode";
@@ -956,9 +956,9 @@
             this.Controls.Add(this.listBoxFunctions);
             this.Controls.Add(this.toolStrip);
             this.Controls.Add(this.syntaxBoxControl);
-            this.Controls.Add(this.groupBoxPublics);
-            this.Controls.Add(this.groupBoxFlags);
             this.Controls.Add(this.groupBoxGlobals);
+            this.Controls.Add(this.groupBoxFlags);
+            this.Controls.Add(this.groupBoxLocals);
             this.Controls.Add(this.buttonClose);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -967,9 +967,9 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Code Editor";
             this.Load += new System.EventHandler(this.frmCode_Load);
-            this.groupBoxGlobals.ResumeLayout(false);
+            this.groupBoxLocals.ResumeLayout(false);
             this.groupBoxFlags.ResumeLayout(false);
-            this.groupBoxPublics.ResumeLayout(false);
+            this.groupBoxGlobals.ResumeLayout(false);
             this.toolStrip.ResumeLayout(false);
             this.toolStrip.PerformLayout();
             this.ResumeLayout(false);
@@ -979,15 +979,15 @@
         #endregion
 
         private System.Windows.Forms.Button buttonClose;
-        private System.Windows.Forms.GroupBox groupBoxGlobals;
+        private System.Windows.Forms.GroupBox groupBoxLocals;
         private System.Windows.Forms.GroupBox groupBoxFlags;
-        private System.Windows.Forms.GroupBox groupBoxPublics;
+        private System.Windows.Forms.GroupBox groupBoxGlobals;
         private System.Windows.Forms.Button buttonUpG;
         private System.Windows.Forms.Button buttonDownG;
         private System.Windows.Forms.Button buttonEditG;
         private System.Windows.Forms.Button buttonDeleteG;
         private System.Windows.Forms.Button buttonAddG;
-        private System.Windows.Forms.ListView listViewGlobals;
+        private System.Windows.Forms.ListView listViewLocals;
         private System.Windows.Forms.ColumnHeader columnHeaderCount;
         private System.Windows.Forms.ColumnHeader columnHeaderValue;
         private System.Windows.Forms.Button buttonUpP;
@@ -995,7 +995,7 @@
         private System.Windows.Forms.Button buttonEditP;
         private System.Windows.Forms.Button buttonDeleteP;
         private System.Windows.Forms.Button buttonAddP;
-        private System.Windows.Forms.ListView listViewPublics;
+        private System.Windows.Forms.ListView listViewGlobals;
         private System.Windows.Forms.ColumnHeader columnHeader1;
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private System.Windows.Forms.ImageList imageList;
