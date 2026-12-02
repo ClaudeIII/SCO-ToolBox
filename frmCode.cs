@@ -85,6 +85,7 @@ namespace SCOToolBox
             toolStripButtonInsertNative.Enabled = syntaxBoxControl.Visible;
 
             timerStartUp.Enabled = true;
+            setupGlobalVersionConverterUI();
         }
 
         private void buttonClose_Click(object sender, EventArgs e)

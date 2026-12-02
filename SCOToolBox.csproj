@@ -48,9 +48,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="clsAES.cs" />
+    <Compile Include="clsGlobals.cs" />
     <Compile Include="clsINI.cs" />
     <Compile Include="clsInputBox.cs" />
     <Compile Include="clsSCO.cs" />
+    <Compile Include="DarkTheme.cs" />
     <Compile Include="frmAbout.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -62,6 +64,9 @@
     </Compile>
     <Compile Include="frmCode.Designer.cs">
       <DependentUpon>frmCode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCode.GlobalConverter.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>

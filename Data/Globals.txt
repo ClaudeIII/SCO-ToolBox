@@ -1,0 +1,120 @@
+// Data\Globals.txt
+//
+// Cross-version Global Variable ID mapping table used by the Code Editor's
+// "Convert Globals to:" feature.
+//
+// Format: IV,TLAD,TBoGT,TLADDebug   (one row per logical global slot, comma separated)
+// Lines starting with // are comments and are ignored.
+// A header row of "IV,TLAD,TBoGT,TLADDebug" is optional and will be skipped automatically.
+//
+// IMPORTANT: The rows below are PLACEHOLDERS only (the 91 -> 94 pair from the
+// original request is included as an example of the *shape* of a row).
+// You need to fill this file in with your own verified global offsets for
+// IV / TLAD / TBoGT / TLAD Debug before using the converter - get these from
+// your own research/disassembly or a trusted community reference, then replace
+// or extend the rows below. One row = one real, confirmed mapping.
+//
+// Note: TLAD Debug typically shares the same global layout as regular TLAD in
+// practice, so its column will often just mirror the TLAD column - but it's
+// kept separate here since the tool distinguishes it by its own signature.
+IV,TLAD,TBoGT,TLADDebug
+21,24,25,24		// TRIGGER_MISSION_COMPLETE_AUDIO = 82; | CONFIRMED
+91,94,95,94		// CONFIRMED
+555,558,560,558		// CONFIRMED
+556,559,561,559		// CONFIRMED
+569,572,575,?
+811,814,817,?		// cellphoneEndCall?
+830,833,837,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+831,834,838,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+851,854,858,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+857,860,864,?
+939,942,946,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+941,944,948,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+942,945,949,860		// CONFIRMED (TLAD->TBoGT leg agrees) | TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+943,946,950,?
+944,947,951,?
+945,948,952,?
+947,950,954,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+953,956,960,?
+954,957,961,?
+955,958,962,?
+963,966,970,?
+964,967,971,?
+965,968,972,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+966,969,973,?		// CONFIRMED (TLAD->TBoGT leg agrees)
+967,970,974,?
+968,971,975,?
+1369,1372,1376,?	// CONFIRMED (TLAD->TBoGT leg agrees)
+1400,1403,1407,?	// CONFIRMED (TLAD->TBoGT leg agrees)
+1426,1429,1433,?	// CONFIRMED (TLAD->TBoGT leg agrees)
+1451,1454,1458,?	// CONFIRMED (TLAD->TBoGT leg agrees)
+1452,1455,1459,?	// CONFIRMED (TLAD->TBoGT leg agrees)
+2220,2765,2668,?
+2226,2771,2674,?
+2233,2778,2681,?
+2235,2780,2683,?
+2239,2784,2687,?
+8210,8755,8769,8756	// CONFIRMED (TLAD->TBoGT leg agrees) | TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+8392,8944,8865,8947	// CONFIRMED (TLAD->TBoGT leg agrees) | CONFIRMED
+8393,8945,8866,8948	// CONFIRMED (TLAD->TBoGT leg agrees) | CONFIRMED
+8394,8946,8867,8949	// CONFIRMED (TLAD->TBoGT leg agrees) | CONFIRMED
+8395,8947,8868,8950	// CONFIRMED (TLAD->TBoGT leg agrees) | CONFIRMED
+8493,9045,8966,9048	// CONFIRMED (TLAD->TBoGT leg agrees) | CONFIRMED
+8499,9051,8972,9054	// CONFIRMED (TLAD->TBoGT leg agrees) | CONFIRMED
+8600,9152,9201,9155	// CONFIRMED (TLAD->TBoGT leg agrees) | TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+8665,9217,9266,9220	// CONFIRMED (TLAD->TBoGT leg agrees) | TLADDebug value from algorithm (guaranteed tier) - not user-confirmed
+8706,9259,9308,9262	// ambblkhawk,startup | TLADDebug value from algorithm (guaranteed tier) - not user-confirmed
+8707,9260,9309,9263	// TLADDebug value from algorithm (guaranteed tier) - not user-confirmed
+9051,9519,9568,9522	// ambpimpnpros,startup | TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+9057,9525,9574,9528	// TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+9172,10468,10534,?
+9173,10469,10535,?
+9174,10470,10536,?
+9178,10474,10540,?	// CONFIRMED (TLAD->TBoGT leg agrees)
+9202,10499,9200,10503	// CONFIRMED (TLAD->TBoGT leg agrees) | TLADDebug value from algorithm (guaranteed tier) - not user-confirmed
+9241,10542,10612,10546	// CONFIRMED (TLAD->TBoGT leg agrees) | TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+9330,10631,10701,?	// CONFIRMED Faustin2 gunshop stuff
+9332,10633,10703,?	// CONFIRMED Faustin2 gunshop stuff
+9333,10634,10704,?	// CONFIRMED Faustin2 gunshop stuff
+9334,10635,10705,?	// CONFIRMED Faustin2 gunshop stuff
+9338,10639,10709,?	// CONFIRMED Faustin2 gunshop stuff
+9385,10684,10754,10754	// TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+9890,10956,10935,23031	// CONFIRMED (TLAD->TBoGT leg agrees) | CONFIRMED
+9893,10959,10938,?	// BITSETS this is unreliable for IV but TLAD/TBoGT are the same
+9914,10974,10953,?	// this is unreliable for IV but TLAD/TBoGT are the same
+9940,11002,10981,11027	// TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+10978,12303,12379,?	// g_onMission
+10979,12304,12380,?
+10979,12304,12380,?	// g_Onminigame
+10980,12305,12381,?	// g_Onactivity
+10980,12305,12381,?	// g_onActivityPhonecall
+13391,14838,14925,?	// 11 - 28 need to manually check how this is handled
+15946,15862,16014,?	// CONFIRMED (TLAD->TBoGT leg agrees)
+22274,18635,20825,?	// friend_activity_setup 8 - 23 need to manually check how this is handled
+26755,20910,22957,22711	// g_allowStrandUpdates | TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+26757,20912,22959,22713	// TLADDebug value from algorithm (almost-similar tier) - VERIFY before trusting
+26759,20915,22961,?
+32871,26712,28780,?
+32871,26712,28780,?	// flow_achievements_game_progress_made
+32896,26737,28805,?
+32898,26739,28807,?	// need to manually edit this
+64663,38713,42891,?
+64808,38782,43030,?
+?,10455,10518,?
+?,10456,10519,?
+?,11108,11076,?
+?,10460,10525,10463	// TLADDebug value from algorithm (guaranteed tier) - not user-confirmed
+?,10486,10552,?
+?,26712,28780,?
+// --- added from full-script alignment (all shared TLAD/TBoGT scripts, helper functions matched by normalized text) ---
+?,1,1,?	// same index in both; used as if (g_U1) / if (NOT g_U1), set to 1 once | matched via identical helper (gangwar1 vs tony4a)
+?,38647,42825,?	// array passed as g_U38647[iParam1] into a helper | matched via identical helper functions (jim2 vs tony4a), 46 hits
+// NOTE: 15728 -> 15811 (row below) agrees with script alignment; element [19] is only read in TLAD (ability_backup etc.), no TBoGT use of 15811[19] found
+// --- TLAD-only globals: no equivalent used by any TBoGT script (this does not prove the slot is absent from TBoGT memory) ---
+?,10958,10937,?	// TLAD only - only used in (g_U10958 != 0) || (g_U10956 != 0); 10956 maps to 10935 but TBoGT has no two-flag check
+?,20762,?,?	// TLAD only - array [n]._fU0 = 1; ._fU4 = x, helper copied into 44 TLAD scripts
+?,38937,?,?	// TLAD only - array cleared with [I]._fU4 = 0 in 46 TLAD scripts (billy*, clay*, brian, ability_backup...)
+?,39103,?,?	// TLAD only - flag in the g_U39101-39105 reset helper in main (also set in startup)
+?,39147,?,?	// TLAD only - set from sub_118931() in main, initialized to 0 in startup
+15654,15728,15811,27803	// CONFIRMED
+9937,10999,?,?
